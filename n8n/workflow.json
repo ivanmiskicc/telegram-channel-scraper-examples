@@ -1,0 +1,42 @@
+{
+  "name": "Public Telegram Channel Monitor",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 1 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Hourly Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/miskic~telegram-channel-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{$env.APIFY_TOKEN}}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"channels\": [\"durov\", \"telegram\"],\n  \"maxMessages\": 25,\n  \"onlyNew\": true,\n  \"monitorName\": \"n8n-telegram-monitor\"\n}"
+      },
+      "id": "fetch-telegram",
+      "name": "Fetch New Public Telegram Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Hourly Trigger": {
+      "main": [[{ "node": "Fetch New Public Telegram Posts", "type": "main", "index": 0 }]]
+    }
+  }
+}

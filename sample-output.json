@@ -1,0 +1,30 @@
+[
+  {
+    "messageKey": "durov/584",
+    "messageId": 584,
+    "channelUsername": "durov",
+    "channelTitle": "Pavel Durov",
+    "channelVerified": true,
+    "channelSubscribers": "9.62M",
+    "channelSubscribersCount": 9620000,
+    "url": "https://t.me/durov/584",
+    "type": "photo",
+    "date": "2026-12-09T19:30:05.000Z",
+    "text": "On Telegram, you can launch and update Mini Apps instantly. Users don't need to sign up.",
+    "viewsRaw": "1.63M",
+    "viewsCount": 1630000,
+    "viewsPerHour": 3987.7,
+    "reactionsCount": 54950,
+    "reactions": [
+      { "emoji": "⭐", "count": 9300, "countRaw": "9.3K", "paid": true }
+    ],
+    "author": "Pavel Durov",
+    "isForwarded": false,
+    "forwardedFrom": null,
+    "replyToId": null,
+    "photos": ["https://cdn4.telesco.pe/file/example.jpg"],
+    "videos": [],
+    "linkPreview": null,
+    "scrapedAt": "2026-12-26T20:15:44.290Z"
+  }
+]
