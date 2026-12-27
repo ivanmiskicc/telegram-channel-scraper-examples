@@ -75,10 +75,11 @@ https://mcp.apify.com?tools=miskic/telegram-channel-scraper
 |---|---|---|
 | `channels` | Public channel handles or URLs (`durov`, `@telegram`, `https://t.me/s/durov`) | `["durov", "telegram"]` |
 | `maxMessages` | Max messages per channel, newest first (1–1,000; 60 on Free) | `100` |
-| `keywords` | Match messages containing any keyword ($0 filtered rows) | `["AI", "Mini Apps"]` |
-| `lastNDays` / `afterDate` / `beforeDate` | Date window filters with automatic early stop on older pages | `7` / `"2026-12-01"` |
-| `minViews` | Keep only messages with at least this many numeric views | `10000` |
+| `keywords` / `excludeKeywords` | Include or exclude keywords ($0 filtered rows) | `["AI"]` / `["promo"]` |
+| `lastNDays` / `afterDate` / `beforeDate` / `afterMessageId` | Date & ID filters with automatic early stop on older pages | `7` / `"2026-12-01"` / `550` |
+| `minViews` / `minReactions` / `mediaTypes` | Engagement and media format filters (`text`, `photo`, `video`) | `10000` / `50` / `["photo"]` |
 | `excludeForwarded` / `onlyWithMedia` / `onlyWithLinks` | Content filters ($0 for dropped rows) | `true` |
+| `extractEntities` | Auto-extract `emails`, `urls`, `hashtags`, `@mentions` & linked channels (included free) | `true` |
 | `onlyNew` / `trackChanges` / `monitorName` | Scheduled new-post alerts or view/reaction growth tracking | `true` / `"tech-channels-hourly"` |
 
 ## Scope & compliance
